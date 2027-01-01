@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #FAEBAA;
+    color: #000000;
+    @apply antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection { background: rgb(235 62 27 / 0.25); color: #000000; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #FAEBAA; }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 0.25);
+    border-radius: 9999px;
+    border: 2px solid #FAEBAA;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #EB3E1B; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .gradient-text {
+    color: #EB3E1B;
+  }
+  .card {
+    @apply rounded-2xl border border-black/10 bg-white shadow-[0_6px_24px_-6px_rgba(0,0,0,0.08)];
+  }
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EB3E1B]/50 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm;
+  }
+  .btn-primary {
+    @apply bg-[#EB3E1B] text-white shadow-md shadow-[#EB3E1B]/25 hover:brightness-95 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply border border-black/20 bg-white text-black hover:border-black/40 hover:bg-black/5;
+  }
+  .btn-danger {
+    @apply border border-[#EB3E1B]/40 bg-white text-[#EB3E1B] hover:bg-[#EB3E1B]/10;
+  }
+  .label { @apply text-xs font-semibold uppercase tracking-wider text-black/60; }
+  .input {
+    @apply w-full rounded-lg border border-black/20 bg-white px-2.5 py-1.5 text-sm tabular-nums text-black outline-none transition focus:border-[#EB3E1B] focus:ring-2 focus:ring-[#EB3E1B]/20;
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 10%, black 30%, transparent 78%);
+}
+
+input[type="range"].scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #EB3E1B var(--pct, 0%), rgb(0 0 0 / 0.16) var(--pct, 0%));
+  cursor: pointer;
+}
+input[type="range"].scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #EB3E1B;
+  box-shadow: 0 0 0 3px rgb(235 62 27 / 0.22);
+}
+input[type="range"].scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #EB3E1B;
+}
