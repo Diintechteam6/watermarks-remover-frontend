@@ -180,8 +180,8 @@ export default function WatermarkEditor({
         </button>
       </div>
 
-      <div className="flex justify-center overflow-hidden rounded-xl border border-black/15 bg-white">
-        <div className="relative inline-block max-w-full">
+      <div className="flex justify-center overflow-hidden rounded-xl border border-black/10 bg-[#FAEBAA]/35 p-2 sm:p-4">
+        <div className="relative inline-block max-w-full overflow-visible rounded-lg shadow-md shadow-black/10">
           <video
             ref={videoRef}
             src={videoSrc}
@@ -193,7 +193,7 @@ export default function WatermarkEditor({
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
-            className="block max-h-[60vh] max-w-full w-auto h-auto select-none"
+            className="block max-h-[60vh] max-w-full w-auto h-auto rounded-lg select-none"
           />
 
           <div
@@ -226,8 +226,8 @@ export default function WatermarkEditor({
                       : 'border-[#FAEBAA] bg-[#FAEBAA]/15 hover:border-[#EB3E1B]',
                   )}
                 >
-                  <span className="pointer-events-none absolute -top-5 left-0 rounded bg-[#EB3E1B] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                    #{i + 1} · {r.width}×{r.height}
+                  <span className="pointer-events-none absolute -top-4.5 left-0 whitespace-nowrap rounded bg-[#EB3E1B] px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none text-white shadow-xs">
+                    #{i + 1}
                   </span>
 
                   {!disabled && (
@@ -235,10 +235,10 @@ export default function WatermarkEditor({
                       type="button"
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={() => removeRegion(i)}
-                      className="absolute -right-2.5 -top-2.5 grid h-5 w-5 place-items-center rounded-full bg-[#EB3E1B] text-white shadow hover:bg-[#EB3E1B]"
+                      className="absolute -right-2 -top-2 grid h-4 w-4 place-items-center rounded-full bg-[#EB3E1B] text-white shadow hover:brightness-95"
                       title="Remove region"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <Trash2 className="h-2.5 w-2.5" />
                     </button>
                   )}
 
@@ -249,15 +249,15 @@ export default function WatermarkEditor({
                         key={h}
                         onPointerDown={(e) => startBoxAction(e, i, 'resize', h)}
                         className={cn(
-                          'absolute h-3.5 w-3.5 rounded-sm border border-black bg-white sm:h-2.5 sm:w-2.5',
-                          h === 'nw' && '-left-1.5 -top-1.5 cursor-nwse-resize',
-                          h === 'ne' && '-right-1.5 -top-1.5 cursor-nesw-resize',
-                          h === 'sw' && '-left-1.5 -bottom-1.5 cursor-nesw-resize',
-                          h === 'se' && '-right-1.5 -bottom-1.5 cursor-nwse-resize',
-                          h === 'n' && '-top-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize',
-                          h === 's' && '-bottom-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize',
-                          h === 'e' && '-right-1.5 top-1/2 -translate-y-1/2 cursor-ew-resize',
-                          h === 'w' && '-left-1.5 top-1/2 -translate-y-1/2 cursor-ew-resize',
+                          'absolute h-2.5 w-2.5 rounded-full border border-black bg-white shadow-xs sm:h-2 sm:w-2',
+                          h === 'nw' && '-left-1 -top-1 cursor-nwse-resize',
+                          h === 'ne' && '-right-1 -top-1 cursor-nesw-resize',
+                          h === 'sw' && '-left-1 -bottom-1 cursor-nesw-resize',
+                          h === 'se' && '-right-1 -bottom-1 cursor-nwse-resize',
+                          h === 'n' && 'hidden sm:block -top-1 left-1/2 -translate-x-1/2 cursor-ns-resize',
+                          h === 's' && 'hidden sm:block -bottom-1 left-1/2 -translate-x-1/2 cursor-ns-resize',
+                          h === 'e' && 'hidden sm:block -right-1 top-1/2 -translate-y-1/2 cursor-ew-resize',
+                          h === 'w' && 'hidden sm:block -left-1 top-1/2 -translate-y-1/2 cursor-ew-resize',
                         )}
                       />
                     ))}

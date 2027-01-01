@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { AlertTriangle, ArrowLeft, RefreshCw, Replace, SlidersHorizontal, Sparkles, Trash2 } from 'lucide-react'
+import Logo from '../components/Logo.jsx'
 import VideoUpload from '../components/VideoUpload.jsx'
 import WatermarkEditor from '../components/WatermarkEditor.jsx'
 import ProcessingPanel from '../components/ProcessingPanel.jsx'
@@ -194,13 +195,14 @@ export default function Studio() {
   const videoSrc = localPreviewUrl || (upload ? sourceUrl(upload.id) : '')
 
   return (
-    <section className="container-x py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <section className="container-x py-5 sm:py-8 space-y-5 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
+          <Logo />
+          <span className="h-5 w-px bg-black/15" />
           <Link to="/" className="btn-ghost px-3 py-1.5 text-xs">
             <ArrowLeft className="h-3.5 w-3.5" /> Home
           </Link>
-          <h1 className="text-2xl font-bold text-black">Studio</h1>
         </div>
         {upload && !isProcessing && (
           <button type="button" onClick={handleReplaceVideo} className="btn-ghost text-xs">
@@ -257,13 +259,23 @@ export default function Studio() {
                 <span className="max-w-full truncate font-semibold text-black sm:max-w-md">
                   {upload.name}
                 </span>
-                <div className="flex flex-wrap items-center gap-3 font-mono">
-                  <span>{formatBytes(upload.size)}</span>
-                  <span>
+                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                  <span className="rounded-md bg-[#FAEBAA]/60 px-2 py-0.5 font-semibold text-black">
+                    {formatBytes(upload.size)}
+                  </span>
+                  <span className="rounded-md bg-[#FAEBAA]/60 px-2 py-0.5 font-semibold text-black">
                     {upload.probe?.width}×{upload.probe?.height}
                   </span>
-                  {upload.probe?.duration && <span>{formatTime(upload.probe.duration)}</span>}
-                  {upload.probe?.fps && <span>{upload.probe.fps.toFixed(1)} fps</span>}
+                  {upload.probe?.duration && (
+                    <span className="rounded-md bg-[#FAEBAA]/60 px-2 py-0.5 font-semibold text-black">
+                      {formatTime(upload.probe.duration)}
+                    </span>
+                  )}
+                  {upload.probe?.fps && (
+                    <span className="rounded-md bg-[#FAEBAA]/60 px-2 py-0.5 font-semibold text-black">
+                      {upload.probe.fps.toFixed(0)} fps
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -282,75 +294,25 @@ export default function Studio() {
             {job && <ProcessingPanel job={job} onCancel={handleCancelJob} />}
           </div>
 
-          <aside className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 lg:content-start">
+          <aside className="lg:content-start">
             <div className="card p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-black">
-                  Coordinates {regions.length > 0 ? `(#${selectedIndex + 1})` : ''}
-                </h2>
-                {regions.length > 1 && (
-                  <div className="flex gap-1">
-                    {regions.map((_, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setSelectedIndex(i)}
-                        className={cn(
-                          'h-6 w-6 rounded font-mono text-xs font-semibold',
-                          i === selectedIndex
-                            ? 'bg-[#EB3E1B] text-white'
-                            : 'bg-[#FAEBAA]/60 text-black hover:bg-[#FAEBAA]',
-                        )}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {activeRegion ? (
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    ['x', 'X'],
-                    ['y', 'Y'],
-                    ['width', 'Width'],
-                    ['height', 'Height'],
-                  ].map(([k, label]) => (
-                    <label key={k} className="space-y-1">
-                      <span className="label block">{label}</span>
-                      <input
-                        type="number"
-                        value={activeRegion[k]}
-                        disabled={Boolean(isProcessing)}
-                        onChange={(e) => updateCoord(selectedIndex, k, e.target.value)}
-                        className="input"
-                      />
-                    </label>
-                  ))}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="h-4 w-4 text-[#EB3E1B]" />
+                  <h2 className="text-sm font-semibold text-black">Options</h2>
                 </div>
-              ) : (
-                <p className="text-xs text-black/70">Drag on the video to draw a box.</p>
-              )}
-
-              {regions.length > 0 && !isProcessing && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setRegions([])
-                    setSelectedIndex(0)
-                  }}
-                  className="btn-ghost w-full py-1.5 text-xs"
-                >
-                  <Trash2 className="h-3.5 w-3.5" /> Clear boxes
-                </button>
-              )}
-            </div>
-
-            <div className="card p-5 space-y-4">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-[#EB3E1B]" />
-                <h2 className="text-sm font-semibold text-black">Options</h2>
+                {regions.length > 0 && !isProcessing && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRegions([])
+                      setSelectedIndex(0)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-black/65 hover:bg-black/5 hover:text-black"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Clear boxes
+                  </button>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -402,52 +364,6 @@ export default function Studio() {
                     </button>
                   ))}
                 </div>
-              </div>
-
-              <div className="space-y-2 border-t border-black/10 pt-3">
-                <label className="flex items-center gap-2 text-xs text-black cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={stripMetadata}
-                    disabled={Boolean(isProcessing)}
-                    onChange={(e) => setStripMetadata(e.target.checked)}
-                    className="accent-[#EB3E1B]"
-                  />
-                  <span>Strip AI metadata</span>
-                </label>
-
-                {stripMetadata && (
-                  <label className="flex items-center gap-2 pl-5 text-xs text-black/70 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={keepNonAi}
-                      disabled={Boolean(isProcessing)}
-                      onChange={(e) => setKeepNonAi(e.target.checked)}
-                      className="accent-[#EB3E1B]"
-                    />
-                    <span>Keep camera metadata</span>
-                  </label>
-                )}
-
-                {(options?.pixel_backends?.ctrlregen || options?.pixel_backends?.diffusion) && (
-                  <label className="block space-y-1 pt-1">
-                    <span className="label block">Pixel purification</span>
-                    <select
-                      value={removePixel}
-                      disabled={Boolean(isProcessing)}
-                      onChange={(e) => setRemovePixel(e.target.value)}
-                      className="input"
-                    >
-                      <option value="">Disabled</option>
-                      {options.pixel_backends.ctrlregen && (
-                        <option value="ctrlregen">CtrlRegen</option>
-                      )}
-                      {options.pixel_backends.diffusion && (
-                        <option value="diffusion">DiffusionPurification</option>
-                      )}
-                    </select>
-                  </label>
-                )}
               </div>
 
               <button
